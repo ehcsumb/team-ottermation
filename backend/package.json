@@ -1,0 +1,7 @@
+{
+  "name": "typing-runner-server",
+  "author": "Khiem Vo",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node app.js" },
+  "dependencies": { "express": "^5.1.0", "pg": "^8.13.0" }
+}

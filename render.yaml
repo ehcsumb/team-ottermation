@@ -1,0 +1,14 @@
+# Author: Khiem Vo (Database & Backend)
+services:
+  - type: web
+    name: typing-runner
+    runtime: node
+    plan: free
+    buildCommand: cd backend && npm ci
+    startCommand: cd backend && npm start
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: typing-runner-db, property: connectionString }
+databases:
+  - name: typing-runner-db
+    plan: free
