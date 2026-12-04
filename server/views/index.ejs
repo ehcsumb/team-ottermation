@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<%- include("partials/head.ejs") %>
+<body>
+  <h1>Typing Runner</h1> <!--Hard coded to display only jackrabbit, desert biome and normal difficulty.  Needs a menu to choose what the player wants.  Can be after the sign in page.-->
+  <canvas id="gameCanvas" width="480" height="640"
+          data-animal="jackrabbit" data-biome="desert"
+          data-difficulty="normal"></canvas>
+  <p>Blue words turn, orange words jump. Press Enter to start, Esc to pause.</p>
+  <script src="/js/api.js"></script>
+  <script src="/js/game.js"></script>
+</body>
+</html>
