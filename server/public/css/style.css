@@ -24,3 +24,22 @@ p {
     color: #b8c0cc;
     font-size: 14px;
 }
+
+div#leaderboard {
+    background-color: rgb(80, 69, 48);
+    border-radius:1rem;
+    border-color: black;
+    box-shadow: 5px black;
+    margin: 0 0 2rem 0;
+    padding: 1rem;
+}
+
+div#leaderboard .leader-1 {
+    color: gold;
+    font-size: 1.5rem;
+}
+
+div#leaderboard .leader-2-3 {
+    color: lightgreen;
+    font-size: 1.25rem;
+}
