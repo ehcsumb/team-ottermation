@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en">
 <%- include("partials/head.ejs") %>
-<body>
-  <h1>Typing Runner</h1> <!--Hard coded to display only jackrabbit, desert biome and normal difficulty.  Needs a menu to choose what the player wants.  Can be after the sign in page.-->
-  <div class="container">
+<body class="m-0">
+  <%- include('partials/title.ejs') %>
+  <div class="container m-3">
     <div class="row align-items-center justify-content-center g-4">
       <div class="col-12 col-lg-auto d-flex justify-content-center"><%- include('partials/game-canvas.ejs') %></div>
       <div class="col-12 col-lg"><%- include('partials/leaderboard.ejs') %></div>

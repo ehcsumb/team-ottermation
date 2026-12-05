@@ -3,6 +3,7 @@
 
 // events
 document.addEventListener('DOMContentLoaded', updateLeaderboardList);
+document.querySelector('#refresh-leaderboard-btn').addEventListener('click', updateLeaderboardList);
 // TODO: listen for finished game, update leaderboard
 
 
@@ -25,8 +26,12 @@ async function updateLeaderboardList() {
     // header for leaderboard columns
     let header = document.createElement('div');
     header.classList.add('leader-header', 'row', 'fw-bold');
+
+    let trophyHeader = document.createElement('div');
+    trophyHeader.classList.add('col-1');
+    header.append(trophyHeader);
     let nameHeader = document.createElement('div');
-    nameHeader.classList.add('col-5');
+    nameHeader.classList.add('col-4');
     nameHeader.innerText = 'Name';
     header.append(nameHeader);
     let scoreHeader = document.createElement('div');
@@ -48,8 +53,11 @@ async function updateLeaderboardList() {
         let row = document.createElement('div');
         row.classList.add('leader-row', 'row');
         // individual metrics
+        let trophy = document.createElement('div');
+        trophy.classList.add('trophy', 'col-1');
+        row.append(trophy);
         let name = document.createElement('div');
-        name.classList.add('leader-name', 'col-5', 'text-truncate');
+        name.classList.add('leader-name', 'col-4', 'text-truncate');
         name.innerText = leader.username;
         row.append(name);
         let score = document.createElement('div');
@@ -68,8 +76,10 @@ async function updateLeaderboardList() {
         // add extra clss depending on index
         if(index == 0) {
             row.classList.add('leader-1')
-        } else if (index < 3) {
-            row.classList.add('leader-2-3')
+        } else if (index == 1) {
+            row.classList.add('leader-2')
+        } else if (index == 2) {
+            row.classList.add('leader-3')
         }
     
     

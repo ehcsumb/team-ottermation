@@ -61,6 +61,15 @@
   --bs-btn-active-border-color: #573518;
 }
 
+/* web font */
+
+/* @font-face {
+    font-family: 'AveriaSerif';
+    src: url('') format('woff'),
+    font-weight: normal;
+    font-style: normal;
+} */
+
 /* regular css */
 
 body {
@@ -69,15 +78,21 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     background: var(--bs-body-bg);
     color: var(--bs-body-color);
-    font-family: Arial, sans-serif;
+    font-family: Georgia, 'Times New Roman' ,serif;
+}
+
+.title-stripe {
+    min-height: 1rem;
+    
 }
 
 h1 {
     margin: 0 0 12px;
     font-size: 28px;
+    font-family
 }
 
 #gameCanvas {
@@ -104,7 +119,27 @@ div#leaderboard .leader-1 {
     font-size: 1.5rem;
 }
 
-div#leaderboard .leader-2-3 {
+div#leaderboard .leader-2, .leader-3 {
     color: var(--bs-success);
     font-size: 1.25rem;
+}
+
+div.trophy {
+    margin: 0;
+    padding: 0;
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+}
+
+div.leader-1 div.trophy {
+    background-image:url('/img/badge-1st.png');
+}
+
+div.leader-2 div.trophy {
+    background-image:url('/img/badge-2nd.png');
+}
+
+div.leader-3 div.trophy {
+    background-image:url('/img/badge-3rd.png');
 }
