@@ -176,8 +176,10 @@
     state = "over";
     saveStatus = "Saving run...";
     try {
-      await GameApi.saveRun(getStats());
+      const stats = getStats();
+      await GameApi.saveRun(stats);
       saveStatus = "Run saved!";
+      document.dispatchEvent(new CustomEvent("runsaved", { detail: stats }));
     } catch (err) {
       saveStatus = "Could not save run.";
     }
