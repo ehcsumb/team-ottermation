@@ -105,6 +105,8 @@ p {
     font-size: 14px;
 }
 
+/* leaderboard */
+
 div#leaderboard {
     background-color: var(--bs-tertiary-bg);
     border: 3px solid var(--desert-wood);
@@ -142,4 +144,15 @@ div.leader-2 div.trophy {
 
 div.leader-3 div.trophy {
     background-image:url('/img/badge-3rd.png');
+}
+
+/* player info */
+
+div#player {
+    background-color: var(--bs-tertiary-bg);
+    border: 3px solid var(--desert-wood);
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    margin: 0 0 2rem 0;
+    padding: 1rem;
 }
