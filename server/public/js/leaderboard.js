@@ -4,11 +4,13 @@
 // events
 document.addEventListener('DOMContentLoaded', updateLeaderboardList);
 document.querySelector('#refresh-leaderboard-btn').addEventListener('click', updateLeaderboardList);
+document.addEventListener('runsaved', updateLeaderboardList);
 // TODO: listen for finished game, update leaderboard
 
 
 // functions
-async function updateLeaderboardList() {
+async function updateLeaderboardList(event) {
+    console.log(updateLeaderboardList.name, ' - starting', event.type);
     let leaders;
     try {
         const res = await fetch('api/leaderboard');

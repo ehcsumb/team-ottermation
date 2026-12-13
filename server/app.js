@@ -23,10 +23,19 @@ app.get("/api/words", async (req, res) => {
 
 app.post("/api/runs", async (req, res) => {
   const r = req.body || {};
-  await db.query(
-    "INSERT INTO runs (player_id, score, distance, wpm, accuracy) VALUES ((SELECT id FROM players WHERE username = $1), $2, $3, $4, $5)",
-    [r.username, r.score, r.distance, r.wpm, r.accuracy]);
-  res.status(201).json({ saved: true });
+  console.log(r);
+  try {
+    await db.query(
+        "INSERT INTO runs (player_id, score, distance, wpm, accuracy) VALUES ((SELECT id FROM players WHERE username = $1), $2, $3, $4, $5)",
+        [r.username, r.score, r.distance, r.wpm, r.accuracy]);
+    res.status(201).json({ saved: true });
+  }
+  catch (e) {
+    console.error('/api/runs: ', e);
+    res.status(500).json({ saved: false, error: e });
+  }
+  
+  
 });
 
 app.get("/api/leaderboard", async (req, res) => {
