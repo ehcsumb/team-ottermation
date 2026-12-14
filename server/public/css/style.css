@@ -156,3 +156,22 @@ div#player {
     margin: 0 0 2rem 0;
     padding: 1rem;
 }
+
+/* modals */
+.modal-header {
+    background-color: #4A90B8;
+    text-align: center;
+    border-bottom-width: 1rem;
+    border-bottom-color:#5E7D32;
+}
+
+.modal-header .modal-title {
+    color: white;
+    font-weight: 600;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.modal-footer {
+    background-color:#E6CC9A
+}

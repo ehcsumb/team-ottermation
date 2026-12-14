@@ -3,17 +3,40 @@
 const fs = require("fs");
 const path = require("path");
 const express = require("express");
+const session = require('express-session');
 const { Pool } = require("pg");
 
 const db = new Pool({ connectionString: process.env.DATABASE_URL || "postgres://typing:typing@localhost:5432/typing_runner" });
 const root = path.join(__dirname, "..");
 const app = express();
-// app.use(express.json());
+app.use(express.json()); // lets req.body read JSON sent by fetch()
+app.use(express.urlencoded({ extended: true })); // lets req.body read <form> posts
 app.set("view engine", "ejs");
 app.use(express.static("public"));
+// use express sessions
+app.use(session( {
+  secret: 'cst336-group',
+  resave: false,
+  saveUninitialized: false
+}));
 
 
-app.get("/", (req, res) => res.render("index", {}));
+// Pass the logged-in username (or null) to the page
+app.get("/", (req, res) => {
+  res.render("index", { username: req.session.username || null });
+});
+
+// Who is logged in right now?
+app.get("/api/me", (req, res) => {
+  res.json({ username: req.session.username || null });
+});
+
+// Log out: clear the session
+app.post("/api/logout", (req, res) => {
+  req.session.destroy(() => {
+    res.json({ loggedOut: true });
+  });
+});
 // app.use("/js", express.static(path.join(root, "js"))); // only the game files are public
 
 app.get("/api/words", async (req, res) => {
@@ -23,6 +46,10 @@ app.get("/api/words", async (req, res) => {
 
 app.post("/api/runs", async (req, res) => {
   const r = req.body || {};
+  // use the logged-in player if there is one
+  if (req.session.username) {
+    r.username = req.session.username;
+  }
   console.log(r);
   try {
     await db.query(
@@ -50,6 +77,7 @@ app.post("/api/players/:username", async (req, res) => {
   const { rows } = await db.query(`INSERT INTO players (username) VALUES ($1) ON CONFLICT (username) DO UPDATE SET
     animal = COALESCE($2, players.animal), biome = COALESCE($3, players.biome), difficulty = COALESCE($4, players.difficulty)
     RETURNING username, animal, biome, difficulty`, [req.params.username, animal, biome, difficulty]);
+  req.session.username = rows[0].username; // remember this player as logged in
   res.json(rows[0]);
 });
 
@@ -59,6 +87,8 @@ app.use((err, req, res, next) => {
   if (!bad) console.error(err);
   res.status(bad ? 400 : 500).json({ error: bad ? "Invalid data" : "Server error" });
 });
+
+
 
 // Create any missing tables and words, then start. Render sets PORT.
 db.query(fs.readFileSync(path.join(root, "db", "setup.sql"), "utf8"))
