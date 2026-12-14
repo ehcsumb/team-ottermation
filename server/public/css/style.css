@@ -175,3 +175,7 @@ div#player {
 .modal-footer {
     background-color:#E6CC9A
 }
+
+.modal-body input {
+    background-color:#F6E7C8
+}
