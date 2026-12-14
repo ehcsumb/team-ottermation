@@ -5,9 +5,17 @@
   <%- include('partials/title.ejs') %>
   <div class="container m-3">
     <div class="row align-items-center justify-content-center g-4">
-      <div class="col-12 col-lg-auto d-flex justify-content-center"><%- include('partials/game-canvas.ejs') %></div>
-      <div class="col-12 col-lg"><%- include('partials/leaderboard.ejs') %></div>
+      <div class="col-12 col-lg-auto d-flex justify-content-center">
+        <%- include('partials/game-canvas.ejs') %>
+      </div>
+
+      <div class="col-12 col-lg">
+        <%- include('partials/player-info.ejs') %>
+        <%- include('partials/leaderboard.ejs') %>
+      </div>
     </div>
   </div>
+  <!-- login modal -->
+   <%- include('partials/login-modal.ejs') %>
 </body>
 </html>

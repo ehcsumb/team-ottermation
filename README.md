@@ -107,3 +107,19 @@ All team members will contribute to writing and testing code. Everyone will part
 * Create a script ```scripts/db-start.sh``` to start a docker container to host postgres db locally during development
 * Create seed data in ```dev-seed.sql``` for db
 * Helped with row, col alignment of leaderboard via bootstrap classes
+
+
+## Project Rubric
+
+**Final Project**
+
+| Criteria | Ratings | Pts |
+|---|---|---|
+| **Includes user interaction with at least three form elements**<br>Project allows user interaction with at least three different types of form elements (text box, select, radio, checkbox, etc). | 15 pts: Full Marks<br>0 pts: No Marks | 15 pts |
+| **Project uses Web storage or Sessions** | 15 pts: Full Marks<br>0 pts: No Marks | 15 pts |
+| **Users are able to update existing records. Must update at least three fields.** | 15 pts: Full Marks<br>0 pts: No Marks | 15 pts |
+| **Users can add records to the database** | 15 pts: Full Marks<br>0 pts: No Marks | 15 pts |
+| **Project must have at least 50 lines of client-side JavaScript code** | 15 pts: Full Marks<br>0 pts: No Marks | 15 pts |
+| **Project includes at least two local or external Web APIs** | 15 pts: Full Marks<br>0 pts: No Marks | 15 pts |
+| **Project has a nice, professional and consistent design, free of typos.** | 10 pts: Full Marks<br>0 pts: No Marks | 10 pts |
+| | | **Total Points: 100** |

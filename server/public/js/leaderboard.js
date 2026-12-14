@@ -10,7 +10,7 @@ document.addEventListener('runsaved', updateLeaderboardList);
 
 // functions
 async function updateLeaderboardList(event) {
-    console.log(updateLeaderboardList.name, ' - starting', event.type);
+    console.log(`${updateLeaderboardList.name} (${event.type}): starting`);
     let leaders;
     try {
         const res = await fetch('api/leaderboard');
