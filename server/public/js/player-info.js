@@ -7,13 +7,12 @@ document.querySelector('#login-btn').addEventListener('click', showLoginModal);
 document.querySelector('#logout-btn').addEventListener('click', logout);
 // the modal is further down the page, so wait for it to load
 document.addEventListener('DOMContentLoaded', function () {
-    document.querySelector('#login-submit').addEventListener('click', login);
+    document.querySelector('#login-form').addEventListener('submit', login);
 });
 
 //
 
 function populatePlayerInfo(event){
-    // console.log(`${populatePlayerInfo.name} (${event.type}): starting`);
     // check if username in local storage
     if(!window.localStorage.username) {
         // load guest info
@@ -41,6 +40,7 @@ function showLoginModal(event) {
 
 // login user to start session
 async function login(event) {
+    event.preventDefault(); // stop the form from reloading the page
     let username = document.querySelector('#login-username').value.trim();
 
     let response = await fetch('/api/players/' + encodeURIComponent(username), {
@@ -73,6 +73,5 @@ async function logout(event) {
     // erase game name
     GameApi.username = null;
 
-    // document.querySelector('#player-name').innerText = window.localStorage.username;
     populatePlayerInfo();
 }
