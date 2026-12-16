@@ -148,3 +148,4 @@ dist
 .vscode
 # personal notes (not tracked for now)
 todo.md
+.idea
