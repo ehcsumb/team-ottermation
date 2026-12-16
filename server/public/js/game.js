@@ -6,6 +6,12 @@
 (function () {
   "use strict";
   const canvas = document.getElementById("gameCanvas");
+
+  // Loi Tong ; load saved player settings from local
+    canvas.dataset.animal = localStorage.animal || "fox";
+    canvas.dataset.biome = localStorage.biome || "desert";
+    canvas.dataset.difficulty = localStorage.difficulty || "easy";
+
   const ctx = canvas.getContext("2d");
   const W = canvas.width, H = canvas.height;
 
