@@ -112,15 +112,32 @@ All team members will contribute to writing and testing code. Everyone will part
 
 ## Project Rubric
 
-**Final Project**
+### Minimum Requirements
 
-| Criteria | Ratings | Pts |
-|---|---|---|
-| **Includes user interaction with at least three form elements**<br>Project allows user interaction with at least three different types of form elements (text box, select, radio, checkbox, etc). | 15 pts: Full Marks<br>0 pts: No Marks | 15 pts |
-| **Project uses Web storage or Sessions** | 15 pts: Full Marks<br>0 pts: No Marks | 15 pts |
-| **Users are able to update existing records. Must update at least three fields.** | 15 pts: Full Marks<br>0 pts: No Marks | 15 pts |
-| **Users can add records to the database** | 15 pts: Full Marks<br>0 pts: No Marks | 15 pts |
-| **Project must have at least 50 lines of client-side JavaScript code** | 15 pts: Full Marks<br>0 pts: No Marks | 15 pts |
-| **Project includes at least two local or external Web APIs** | 15 pts: Full Marks<br>0 pts: No Marks | 15 pts |
-| **Project has a nice, professional and consistent design, free of typos.** | 10 pts: Full Marks<br>0 pts: No Marks | 10 pts |
-| | | **Total Points: 100** |
+If **any** of these are missing, **20 points** are deducted.
+
+| Requirement | Deduction |
+|---|---|
+| **Final report** includes: title, description, task distribution, explanation of how AI was used, database schema, and a few screenshots of the finished product | −20 pts if any missing |
+| Project uses **at least three database tables** with **at least 10 fields** (combined) | |
+| **JavaScript and CSS** code must be in **external files** | |
+| Upload all files as a **zip file, including database records** (exported in SQL format) | |
+
+### Feature Requirements
+
+| Requirement | Pts |
+|---|---|
+| Project allows user interaction with **at least three different types of form elements** (text box, select, radio, checkbox, etc.) | 15 |
+| Project uses **Web storage or Sessions** | 15 |
+| Project allows users to **update existing records** in the database in a friendly way (**data is pre-filled**). Must update **at least three fields**. | 15 |
+| Project allows users to **add records** to the database | 15 |
+| Project has **at least 50 lines of client-side JavaScript** (e.g. form data validation, API calls, etc.) | 15 |
+| Project includes **at least two local or external Web APIs**. The submission must **explain where the Fetch calls are**. | 15 |
+| Project has a **nice, professional and consistent design, free of typos**. Uses at least 50 CSS properties **or** Bootstrap. | 10 |
+| **Total** | **100** |
+
+---
+
+## Project Status
+
+See [project-status.md](project-status.md) for the completion analysis against the rubric.
