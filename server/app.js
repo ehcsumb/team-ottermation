@@ -88,6 +88,33 @@ app.use((err, req, res, next) => {
   res.status(bad ? 400 : 500).json({ error: bad ? "Invalid data" : "Server error" });
 });
 
+// Setting - Loi Tong
+app.get("/setting", (req, res) => {
+    res.render("setting");
+});
+
+// Save player setting
+app.post("/api/setting", async (req, res) => {
+    if (!req.session.username) {
+        //Unauthorized — Not authenticated
+        return res.status(401).json({ error: "Not logged in" });
+    }
+    // get the updated settings from the request body
+    const { username, animal, biome, difficulty } = req.body;
+
+    // update the existing player using their current session username
+    const { rows } = await db.query(
+        `UPDATE players
+         SET username = $1, animal = $2, biome = $3, difficulty = $4
+         WHERE username = $5
+         RETURNING username, animal, biome, difficulty`,
+        [username, animal, biome, difficulty, req.session.username]
+    );
+    // update the session in case the username was changed
+    req.session.username = rows[0].username;
+    // return the updated player settings as JSON
+    res.json(rows[0]);
+});
 
 
 // Create any missing tables and words, then start. Render sets PORT.

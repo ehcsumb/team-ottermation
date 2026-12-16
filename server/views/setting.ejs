@@ -1,0 +1,94 @@
+<!-- 
+author: Loi Tong
+-->
+<!doctype html>
+<html lang="en">
+<%- include("partials/head.ejs") %>
+
+<body class="m-0">
+<%- include("partials/title.ejs") %>
+
+<div class="container m-3">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-6">
+
+            <div id="settings">
+                <h3 class="text-center">Player Settings</h3>
+
+                <form id="settings-form">
+
+                    <!-- Username Setting-->
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-bold">Username</label>
+                        <input type="text" id="username" name="username" class="form-control" maxlength="30" disabled>
+
+                        <input type="checkbox" id="change-username" class="form-check-input">
+                        <label for="change-username">Change username</label>
+                    </div>
+
+                    <!-- Animal Setting-->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Animal</label>
+
+                        <div>
+                            <input type="radio" name="animal" value="jackrabbit">
+                            Jackrabbit
+
+                            <input type="radio" name="animal" value="fox">
+                            Fox
+
+                            <input type="radio" name="animal" value="tortoise">
+                            Tortoise
+                        </div>
+                    </div>
+
+                    <!-- Biome Setting-->
+                    <div class="mb-3">
+                        <label for="biome" class="form-label fw-bold">Biome</label>
+
+                        <select id="biome" name="biome" class="form-select">
+                            <option value="desert">Desert</option>
+                            <option value="forest">Forest</option>
+                            <option value="snow">Snow</option>
+                        </select>
+                    </div>
+
+                    <!-- Difficulty Setting-->
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Difficulty</label>
+
+                        <div>
+                            <input type="radio" name="difficulty" value="easy">
+                            Easy
+
+                            <input type="radio" name="difficulty" value="normal">
+                            Normal
+
+                            <input type="radio" name="difficulty" value="hard">
+                            Hard
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="button" id="save-btn" class="btn btn-primary">
+                            Save Settings
+                        </button>
+
+                        <a href="/" class="btn btn-secondary">
+                            Back
+                        </a>
+                    </div>
+                    
+                    <!-- Save message -->
+                    <div id="save-message" class="text-center mt-2"></div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="/js/setting.js"></script>
+</body>
+</html>
